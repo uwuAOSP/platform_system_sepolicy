@@ -519,6 +519,14 @@ define(`non_system_app_set', `{ appdomain -system_app }')
 #
 define(`recovery_only', ifelse(target_recovery, `true', $1, ))
 
+# Existing-key recovery is explicitly enabled by the device BoardConfig. The
+# exception is absent from normal Android and from non-opt-in Recovery policy.
+define(`recovery_crypto_only', `
+ifelse(target_recovery, `true', `
+ifelse(recovery_crypto_android17, `true', `$1')
+')
+')
+
 #####################################
 # Not recovery
 # SELinux rules which apply only to non-recovery (normal) mode
