@@ -297,7 +297,7 @@ func (m *selinuxContextsModule) buildGeneralContexts(ctx android.ModuleContext, 
 	flags := m.getBuildFlags(ctx)
 	rule.Command().
 		Tool(ctx.Config().PrebuiltBuildTool(ctx, "m4")).
-		Text("--fatal-warnings -s").
+		Text("--fatal-warnings").
 		FlagForEachArg("-D", ctx.DeviceConfig().SepolicyM4Defs()).
 		Flag(boardApiLevelToM4Macro(ctx, m.properties.Board_api_level)).
 		Flags(flagsToM4Macros(flags)).

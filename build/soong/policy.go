@@ -411,6 +411,10 @@ func (c *policyCil) compileConfToCil(ctx android.ModuleContext, conf android.Pat
 		FlagWithOutput("-o ", cil).
 		Input(conf)
 
+	// Strip line-map comments (";;* lmx ...") so the installed CIL does not
+	// leak source paths (e.g. "device/lineage/sepolicy/...").
+	rule.Command().Text("sed -i '/^;;\\*/d' ").Output(cil)
+
 	if proptools.Bool(c.properties.Decompile_binary) {
 		checkpolicyCmd.Flag("-b") // Read binary
 	}
